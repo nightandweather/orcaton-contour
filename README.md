@@ -18,6 +18,7 @@ CT를 비롯한 의료 영상(MR·PET·X선·초음파, 병리 슬라이드, 수
 - **자동 윤곽**: 모델 파일을 설치하면 이 컴퓨터 안에서만 계산합니다. 임상 사용에 대해 검증되지 않았으며 결과는 반드시 검토해야 합니다.
 - **자동 윤곽 프리셋(0.7.7)**: 두경부, 흉부·폐, 유방, 복부, 골반(남·여)을 고르면 모델에 있는 위험 장기가 골라지고(TG-263 이름), 모델에 없는 구조는 따로 보여 줍니다. 고른 조합을 이름 붙여 저장하고, 명령줄은 `segment --preset`입니다. 부위별 목록은 임상 프로토콜이 아닙니다.
 - **윤곽 QA와 살펴볼 곳**: 이름 규칙, 빠진 슬라이스, 겹침, 떨어진 조각, 구멍 등을 항목별로 보여 주고 보고서(HTML·CSV·PDF)로 저장합니다.
+- **판독문 쓰기(0.7.10)**: 영상 옆 '판독' 탭에서 원본 판독문과 구조화 판독문(임상 정보·비교·검사 방법·소견·결론)을 함께 쓰고, 보고 있는 단면을 주요 영상으로 표시해 PDF·텍스트로 내보냅니다. '판독 폴더 열기'는 CT와 original_report.txt·structured_report.txt를 한 번에 열고 이전·다음으로 여러 건을 넘깁니다. 판독문은 이 컴퓨터 안에만 저장됩니다.
 - **읽기·쓰기**: DICOM RTSTRUCT, DICOM SEG, NIfTI 라벨 맵, Slicer `.seg.nrrd`. 표면은 STL·OBJ·PLY·VTK로 내보냅니다.
 - **명령줄 도구** `orcaton-contour`: 변환, 통계, QA, 그림, 편집, 비교, 자동 윤곽, 일괄 처리. 결과를 JSON으로 냅니다.
 - **컨투어 표시(0.7.2)**: 구조·클래스 목록 아래에서 채움·연하게·선만과 진하기를 고르고, C 키로 바꿉니다. CT·영상·슬라이드 모두.
@@ -95,6 +96,7 @@ A desktop program for drawing and correcting contours on CT and other medical im
 - **Automatic contouring**: install a model file and everything is computed on this computer. Not validated for clinical use; the results must be reviewed.
 - **Auto-contour presets (0.7.7)**: pick head and neck, chest/lung, breast, abdomen or pelvis (male, female) to tick the organs at risk the model has (TG-263 names); those it lacks are listed separately. Save your own choice under a name; on the command line, `segment --preset`. The site lists are not a clinical protocol.
 - **Contour QA and places to look at**: naming rules, missing slices, overlaps, detached pieces, holes and more, listed finding by finding, with reports as HTML, CSV and PDF.
+- **Reading reports (0.7.10)**: in the Report tab beside the images, write the original and a structured report (clinical information, comparison, technique, findings, impression), mark the slice you are looking at as a key image, and export to PDF or text. 'Open review folder' opens a CT with original_report.txt and structured_report.txt in one step and steps through a folder of cases. Reports stay on this computer.
 - **In and out**: DICOM RTSTRUCT, DICOM SEG, NIfTI label maps, Slicer `.seg.nrrd`. Surfaces as STL, OBJ, PLY and VTK.
 - **Command-line tool** `orcaton-contour`: conversion, statistics, QA, pictures, editing, comparison, automatic contouring, batches. JSON output.
 - **Contour display (0.7.2)**: Filled, Faint or Outline with a strength slider under every structure or class list; the C key cycles them. In CT, video and slide modes.

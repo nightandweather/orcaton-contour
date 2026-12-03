@@ -13,6 +13,10 @@ CT를 비롯한 의료 영상(MR·PET·X선·초음파, 병리 슬라이드, 수
 
 ### 할 수 있는 것
 
+- **시작 화면과 '?' 메뉴(0.7.12)**: 시작 화면에는 끌어다 놓는 칸, '열기'(파일 종류는 프로그램이 알아서 고름), '예제 열어 보기', 최근 작업 목록만 있습니다. 최근 목록은 이 컴퓨터에만 보관되고 '목록 지우기'로 지웁니다. 오른쪽 위 '?' 메뉴에 사용 안내, 단축키, 문의·의견 보내기, 버전 정보가 있고, 새 버전이 있으면 '?'에 점이 뜹니다.
+- **문의·의견 보내기(0.7.12)**: 메일 프로그램 없이 앱 안에서 보냅니다. 답장은 계정 메일로 갑니다.
+- **작업 기록(0.7.12)**: 케이스 열기, 구조 수정, 자동 윤곽, QA, 판독문 저장, 내보내기를 시각·계정·케이스 가명과 함께 남깁니다. 줄마다 앞 줄의 해시가 이어져 고치거나 지운 곳이 드러나고, CSV·PDF로 내보냅니다. 이 컴퓨터에만 저장됩니다.
+- **피부 사진(0.7.12)**: 시작 화면의 '피부 사진'에서 병변을 클릭(SAM 2)·박스·붓·다각형으로 표시하고 레이블 이름은 직접 정합니다(진단명 분류는 하지 않음). 마스크 PNG·COCO JSON·프로젝트로 내보내며, 사진 속 GPS·기기·시각 정보는 화면에 알리고 내보내기에서 뺍니다.
 - **CT 열기**: NIfTI, DICOM 폴더(압축 포함), NRRD, MetaImage. 축상면·관상면·시상면과 3차원 보기.
 - **윤곽 그리기**: 붓·지우개, 다각형, 가위, 영역 채우기, 임계값, 여백, 다듬기, 슬라이스 사이 보간. 실행 취소 200단계.
 - **자동 윤곽**: 모델 파일을 설치하면 이 컴퓨터 안에서만 계산합니다. 임상 사용에 대해 검증되지 않았으며 결과는 반드시 검토해야 합니다.
@@ -29,14 +33,15 @@ CT를 비롯한 의료 영상(MR·PET·X선·초음파, 병리 슬라이드, 수
 - **영상 모델로 그리기(0.7.6, 시험 단계)**: 그림을 보는 모델은 물체 위치(상자)만 짚고, 직접 받아 설치한 SAM 2.1 tiny(Meta, Apache-2.0)가 이 컴퓨터에서 앞 프레임을 따라 그립니다. 직접 그린 프레임이 있으면 거기서 시작합니다. 정확도는 영상마다 크게 다르며, 그린 프레임은 모두 '검토 전'으로 표시됩니다.
 - **어시스턴트(0.6.0)**: 직접 설정한 모델 API(OpenAI, Anthropic(Claude), OpenRouter 같은 호스팅 서비스, 또는 이 컴퓨터의 Ollama·LM Studio)에 한국어나 영어로 부탁하면 편집기의 기능으로 일하고, 고친 것은 미리보기로 보여 준 뒤 받아들일 때만 반영됩니다. 기본은 꺼짐.
 - **에이전트와 함께 작업(0.6.0)**: 증례 폴더를 공유하고, 프로그램 안의 터미널에서 직접 설치한 AI 에이전트(Claude Code, Codex CLI 등)를 실행합니다. Windows·macOS·Linux(0.7.7부터).
+- **연구용 플러그인(0.7.12, 선택)**: DKFZ의 nnInteractive를 '플러그인' 탭에서 직접 설치해 쓸 수 있습니다. 모델 가중치는 비상업용(CC BY-NC-SA 4.0)이라 프로그램에 들어 있지 않고, 동의한 뒤 원래 배포처에서 받습니다.
 
 ### 처음 실행할 때 (orcaton.com 계정으로 로그인)
 
 1. [orcaton.com](https://orcaton.com)에 구글 계정으로 가입합니다.
-2. 프로그램을 설치하고 실행합니다. 로그인 화면에서 **브라우저로 로그인**을 누르고, 열린 orcaton.com 화면에서 **로그인**을 누릅니다(0.7.5부터). 또는 **토큰 페이지 열기**로 **Orcaton Contour 전용** 토큰을 만들어 붙여 넣습니다.
-3. 로그인하면 프로그램이 열리고 **2주 무료 체험**이 시작됩니다(토큰의 유효 기간과는 따로입니다). 체험이 끝나면 받은 코드를 넣어 이어서 쓰거나, 프로그램의 **사용 신청**으로 메모와 함께 요청합니다. 구매는 준비 중입니다.
+2. 프로그램을 설치하고 실행합니다. 로그인 화면에서 **브라우저로 로그인**을 누르고, 열린 orcaton.com 화면에서 **로그인**을 누릅니다. 토큰을 쓰려면 **토큰으로 로그인**을 눌러 **Orcaton Contour 전용** 토큰을 붙여 넣습니다.
+3. 로그인하면 프로그램이 열리고 **2주 무료 체험**이 시작됩니다(토큰의 유효 기간과는 따로입니다). 체험이 끝나면 받은 코드를 넣어 이어서 쓰거나, 프로그램의 **사용 신청**으로 메모와 함께 요청합니다. 구매는 준비 중입니다. 계정, 남은 체험 기간, 코드 입력, 로그아웃은 오른쪽 위 **계정** 단추에 있습니다.
 
-문의는 **kanghoun@orcaton.com** 으로 보내 주세요.
+문의는 프로그램의 **? → 문의·의견 보내기**나 **kanghoun@orcaton.com** 으로 보내 주세요.
 
 ### 내려받기와 설치
 
@@ -72,6 +77,9 @@ Windows 11 Pro 시험 PC에서는 경고 없이 설치 마법사가 열렸습니
 - 새 버전은 계정 확인의 답으로 알려 줍니다. '업데이트'를 누를 때만 이 저장소의 Releases(GitHub)에서 받고, 받은 파일의 해시를 확인한 뒤 다시 시작할 때 설치합니다(0.7.4부터).
 - '브라우저로 로그인'을 누르면 그때만 orcaton.com 확인 화면을 브라우저로 열고, 확인한 뒤 일회용 코드와 확인값을 보내 토큰을 받습니다. 브라우저 주소에는 이 컴퓨터의 포트와 임시값만 들어갑니다(0.7.5부터).
 - 영상의 '모델로 그리기'는 켜 둔 어시스턴트 모델에 구간마다 첫 프레임 한 장만 보내고, 직접 그린 프레임에서 시작하면 아무것도 보내지 않습니다. SAM 2 파일은 프로그램이 받지 않으며, '받는 곳 열기'를 누를 때만 브라우저로 Hugging Face 페이지를 엽니다(0.7.6부터).
+- '문의·의견 보내기'로 보내면 그때 한 번 orcaton.com으로 갑니다: 토큰과 적은 글, 프로그램 버전·운영체제만. 영상·파일 이름·경로는 보내지 않습니다(0.7.12부터).
+- 최근 작업 목록과 작업 기록은 이 컴퓨터에만 저장되며 어디로도 보내지 않습니다.
+- 연구용 플러그인은 '설치'를 누를 때만 그 플러그인과 가중치를 원래 배포처에서 받고, 계산은 이 컴퓨터에서 합니다.
 - 사용 신청이나 코드 등록을 직접 누르면 그때 한 번 orcaton.com으로 보냅니다: 토큰과 적은 메모·앱 버전, 또는 코드만.
 - 어시스턴트를 켜면, 켜 둔 동안 대화와 구조의 이름·수치(허용했을 때만 잘라 낸 CT 그림)가 직접 정한 주소 한 곳으로 갑니다. 환자 영상에는 클라우드 모델을 쓰지 마십시오.
 - 내장 터미널에서 실행한 프로그램이 보내는 것은 그 프로그램이 하는 일입니다.
@@ -91,6 +99,10 @@ A desktop program for drawing and correcting contours on CT and other medical im
 
 ### What it does
 
+- **Start screen and the '?' menu (0.7.12)**: the start screen keeps one drop area, 'Open' (the program works out the kind of file), 'Try the example' and a recent list. The recent list is kept on this computer only and can be cleared. The '?' menu at the top right holds the user guide, shortcuts, the question form and the version; a dot on '?' means a newer version is out.
+- **Questions and comments (0.7.12)**: sent from inside the app, no mail program needed. Replies go to your account's mail.
+- **Work record (0.7.12)**: case opening, structure edits, auto-contouring, QA, reports and exports, with time, account and a case pseudonym. Each line carries the previous line's hash, so edits and deletions show; export as CSV or PDF. Stored on this computer only.
+- **Skin photos (0.7.12)**: from 'Skin photos' on the start screen, outline lesions by click (SAM 2), box, brush or polygon with labels you name (no diagnosis). Export mask PNGs, COCO JSON or a project; GPS, device and time details in the photo are shown and left out of exports.
 - **Opens CT**: NIfTI, DICOM folders (compressed too), NRRD, MetaImage. Axial, coronal and sagittal views and a 3-D view.
 - **Contouring**: brush and eraser, polygon, scissors, region fill, threshold, margin, smoothing, interpolation between slices. Undo up to 200 steps.
 - **Automatic contouring**: install a model file and everything is computed on this computer. Not validated for clinical use; the results must be reviewed.
@@ -107,14 +119,15 @@ A desktop program for drawing and correcting contours on CT and other medical im
 - **Video outline with a model (0.7.6, experimental)**: the vision model only points with a box; SAM 2.1 tiny (Meta, Apache-2.0), downloaded and installed by you, follows the object from frame to frame on this computer. If you drew a frame, it starts there. Accuracy varies a lot between videos, and every drawn frame is marked unreviewed.
 - **Assistant (0.6.0)**: ask a model API you set up yourself (hosted such as OpenAI, Anthropic (Claude) or OpenRouter, or Ollama / LM Studio on this computer) in Korean or English; it works through the editor's functions and shows its changes as a preview that applies only when you accept. Off by default.
 - **Working with an agent (0.6.0)**: share the case through a folder and run an AI agent you installed (Claude Code, Codex CLI …) in the terminal inside the program. Windows, macOS and Linux (from 0.7.7).
+- **Research plugin (0.7.12, optional)**: DKFZ's nnInteractive, installed by you from the Plugins tab. Its weights are non-commercial (CC BY-NC-SA 4.0), not shipped with the program, and fetched from their original source after you agree.
 
 ### The first time you run it (sign in with an orcaton.com account)
 
 1. Sign up at [orcaton.com](https://orcaton.com) with a Google account.
-2. Install the program and start it. Press **Sign in with the browser** on the sign-in screen and confirm on the orcaton.com page that opens (from 0.7.5). Or use **Open the token page** to create an **Orcaton Contour only** token and paste it into the program.
-3. Once signed in, the program opens and a **two-week free trial** starts (separate from the token's own lifetime). After the trial, enter a code you received to keep using it, or send an **access request** with a note from the program. Purchase is not available yet.
+2. Install the program and start it. Press **Sign in with the browser** on the sign-in screen and confirm on the orcaton.com page that opens. To use a token instead, press **Sign in with a token** and paste an **Orcaton Contour only** token.
+3. Once signed in, the program opens and a **two-week free trial** starts (separate from the token's own lifetime). After the trial, enter a code you received to keep using it, or send an **access request** with a note from the program. Purchase is not available yet. Account, trial days left, code entry and sign-out are under the **Account** button at the top right.
 
-Questions: **kanghoun@orcaton.com**
+Questions: **? → Send a question or comment** in the program, or **kanghoun@orcaton.com**
 
 ### Download and install
 
@@ -150,6 +163,9 @@ The xattr command that earlier unsigned builds needed is no longer needed. Check
 - A new version is announced in the answer to the account check. Only when you press Update is it fetched from this repository's Releases (GitHub), its hash checked, and installed when the program restarts (from 0.7.4).
 - Only when you press Sign in with the browser does the program open the orcaton.com confirmation page in your browser; after you confirm, it sends a one-time code and its check value to get a token. The browser address carries only a local port and one-time values (from 0.7.5).
 - In video, 'outline with a model' sends only the first frame of each run to the assistant model you turned on, and nothing when it starts from a frame you drew. The program never downloads the SAM 2 files; 'Open download page' opens the Hugging Face page in your browser only when pressed (from 0.7.6).
+- A question sent with 'Send a question or comment' goes to orcaton.com once: the token with your text, the program's version and the system only; no images, file names or paths (from 0.7.12).
+- The recent list and the work record stay on this computer and are never sent.
+- A research plugin and its weights are fetched from their original source only when you press Install; it computes on this computer.
 - An access request or code you send yourself goes to orcaton.com once: the token with your note and the app's version, or the code.
 - With the assistant turned on, the conversation and the structures' names and figures (cropped CT pictures only if allowed) go to the one address you set. Do not use cloud models with patient images.
 - What a program you start in the built-in terminal sends is that program's doing.

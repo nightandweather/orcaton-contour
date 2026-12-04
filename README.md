@@ -13,6 +13,8 @@ CT를 비롯한 의료 영상(MR·PET·X선·초음파, 병리 슬라이드, 수
 
 ### 할 수 있는 것
 
+- **마우스 방식: 그리기 우선(0.7.13)**: 붓·지우개 설정에서 '그리기 우선'을 고르면 왼쪽 끌기로 그리고 오른쪽 끌기로 지우며, Ctrl+휠로 붓 크기를 바꿉니다. 창은 W 도구나 숫자 1–6, 확대는 Alt+오른쪽 끌기입니다. 기본 방식은 그대로입니다.
+- **모두 숨기기(0.7.13)**: A 또는 구조 목록 위 단추로 보이던 구조를 모두 숨기고, 다시 누르면 숨기기 전에 보이던 구조만 돌아옵니다.
 - **시작 화면과 '?' 메뉴(0.7.12)**: 시작 화면에는 끌어다 놓는 칸, '열기'(파일 종류는 프로그램이 알아서 고름), '예제 열어 보기', 최근 작업 목록만 있습니다. 최근 목록은 이 컴퓨터에만 보관되고 '목록 지우기'로 지웁니다. 오른쪽 위 '?' 메뉴에 사용 안내, 단축키, 문의·의견 보내기, 버전 정보가 있고, 새 버전이 있으면 '?'에 점이 뜹니다.
 - **문의·의견 보내기(0.7.12)**: 메일 프로그램 없이 앱 안에서 보냅니다. 답장은 계정 메일로 갑니다.
 - **작업 기록(0.7.12)**: 케이스 열기, 구조 수정, 자동 윤곽, QA, 판독문 저장, 내보내기를 시각·계정·케이스 가명과 함께 남깁니다. 줄마다 앞 줄의 해시가 이어져 고치거나 지운 곳이 드러나고, CSV·PDF로 내보냅니다. 이 컴퓨터에만 저장됩니다.
@@ -99,6 +101,8 @@ A desktop program for drawing and correcting contours on CT and other medical im
 
 ### What it does
 
+- **Mouse mode: paint first (0.7.13)**: choose 'Paint first' in the brush or eraser settings and a left drag paints, a right drag erases and Ctrl+wheel sets the brush size. Window: the W tool or the number keys 1–6; zoom: Alt+right drag. The standard mode is unchanged.
+- **Hide all (0.7.13)**: A or the button above the structure list hides every shown structure; pressing again brings back only those.
 - **Start screen and the '?' menu (0.7.12)**: the start screen keeps one drop area, 'Open' (the program works out the kind of file), 'Try the example' and a recent list. The recent list is kept on this computer only and can be cleared. The '?' menu at the top right holds the user guide, shortcuts, the question form and the version; a dot on '?' means a newer version is out.
 - **Questions and comments (0.7.12)**: sent from inside the app, no mail program needed. Replies go to your account's mail.
 - **Work record (0.7.12)**: case opening, structure edits, auto-contouring, QA, reports and exports, with time, account and a case pseudonym. Each line carries the previous line's hash, so edits and deletions show; export as CSV or PDF. Stored on this computer only.

@@ -13,6 +13,13 @@ CT를 비롯한 의료 영상(MR·PET·X선·초음파, 병리 슬라이드, 수
 
 ### 할 수 있는 것
 
+- **새 버전 알림(0.7.15)**: 시작·동영상·사진·슬라이드·로그인 화면에도 뜨고, 켤 때마다 확인합니다. 0.7.14 이하에서는 알림이 뜨지 않을 수 있어 0.7.15는 한 번 직접 받아 설치해 주세요.
+- **영상 라벨 층과 고정(0.7.15)**: 타임라인에 클래스마다 이름 붙은 줄이 생기고, K로 고른 라벨을 맨 위에 고정합니다(엑셀 틀 고정처럼). CT 구조 목록에서도 고정됩니다.
+- **여러 영상 일괄 처리(0.7.15, 시험 단계)**: 어시스턴트에게 한 영상을 부탁한 뒤 같은 지시를 다음 영상들에 차례로 실행하고, 영상마다 프로젝트와 내보내기를 만듭니다. 그린 프레임은 모두 '검토 필요'입니다.
+- **증례마다 이어지는 에이전트(0.7.15)**: 다른 CT를 열어도 터미널의 에이전트가 그대로이고, CT마다 `cases/case-NNN` 폴더가 생깁니다.
+- **큰 수술 영상(0.7.14)**: 크기 제한 없이 큰 MP4/MOV도 열립니다(5 GB 이상, 6.7 GB 파일로 확인). 보는 부분만 읽습니다.
+- **영상 상자 도구(0.7.14)**: R로 상자를 그리고 화살표로 옮기며, Alt/⌥+화살표로 크기를 바꾸고, N으로 다음 프레임에 복사합니다. boxes.csv로 내보냅니다.
+- **그린 곳 띠(0.7.14)**: 클래스마다 그려진 프레임이 띠로 보이고, , . 로 앞·뒤 그린 프레임으로 갑니다.
 - **마우스 방식: 그리기 우선(0.7.13)**: 붓·지우개 설정에서 '그리기 우선'을 고르면 왼쪽 끌기로 그리고 오른쪽 끌기로 지우며, Ctrl+휠로 붓 크기를 바꿉니다. 창은 W 도구나 숫자 1–6, 확대는 Alt+오른쪽 끌기입니다. 기본 방식은 그대로입니다.
 - **모두 숨기기(0.7.13)**: A 또는 구조 목록 위 단추로 보이던 구조를 모두 숨기고, 다시 누르면 숨기기 전에 보이던 구조만 돌아옵니다.
 - **시작 화면과 '?' 메뉴(0.7.12)**: 시작 화면에는 끌어다 놓는 칸, '열기'(파일 종류는 프로그램이 알아서 고름), '예제 열어 보기', 최근 작업 목록만 있습니다. 최근 목록은 이 컴퓨터에만 보관되고 '목록 지우기'로 지웁니다. 오른쪽 위 '?' 메뉴에 사용 안내, 단축키, 문의·의견 보내기, 버전 정보가 있고, 새 버전이 있으면 '?'에 점이 뜹니다.
@@ -101,6 +108,13 @@ A desktop program for drawing and correcting contours on CT and other medical im
 
 ### What it does
 
+- **New-version notice (0.7.15)**: also on the start, video, photo, slide and sign-in screens, checked at every start. Versions 0.7.14 and older may not show it, so install 0.7.15 once by hand.
+- **Video label rows and pinning (0.7.15)**: a named row per class under the timeline; K pins a label to the top, like frozen rows in a spreadsheet. Pinning works in the CT structure list too.
+- **Several videos in one go (0.7.15, experimental)**: after the assistant works on one video, the same instruction runs on the next videos, each saved and exported. Every drawn frame is 'to review'.
+- **An agent across cases (0.7.15)**: opening another CT keeps the agent in the terminal; each CT gets a `cases/case-NNN` folder.
+- **Large surgical videos (0.7.14)**: MP4/MOV files open with no size limit (5 GB and more; checked with a 6.7 GB file), read only in the parts you look at.
+- **Video box tool (0.7.14)**: R draws boxes; arrows move them, Alt/⌥+arrows resize, N copies to the next frame. Exported as boxes.csv.
+- **Where-drawn strips (0.7.14)**: each class shows a strip of the frames where it is drawn; , and . jump between them.
 - **Mouse mode: paint first (0.7.13)**: choose 'Paint first' in the brush or eraser settings and a left drag paints, a right drag erases and Ctrl+wheel sets the brush size. Window: the W tool or the number keys 1–6; zoom: Alt+right drag. The standard mode is unchanged.
 - **Hide all (0.7.13)**: A or the button above the structure list hides every shown structure; pressing again brings back only those.
 - **Start screen and the '?' menu (0.7.12)**: the start screen keeps one drop area, 'Open' (the program works out the kind of file), 'Try the example' and a recent list. The recent list is kept on this computer only and can be cleared. The '?' menu at the top right holds the user guide, shortcuts, the question form and the version; a dot on '?' means a newer version is out.

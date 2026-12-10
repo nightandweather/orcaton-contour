@@ -13,6 +13,9 @@ CT를 비롯한 의료 영상(MR·PET·X선·초음파, 병리 슬라이드, 수
 
 ### 할 수 있는 것
 
+- **영상 재생 끊김 고침(0.7.17)**: 영상을 한 번에 이어서 풀어, 1080p·4K 60 fps 영상이 끊기지 않고 재생됩니다.
+- **덩어리 선택·이동(0.7.17)**: G로 CT 단면과 영상 프레임에서 윤곽 덩어리나 상자를 골라 끌어 옮기고, 꼭짓점으로 모양을 고치고, Delete로 지웁니다.
+- **영상 재생 속도와 보여 줄 프레임(0.7.17)**: 0.1–4배 슬라이더, 그리고 60 fps 영상을 30·10·2 fps 등으로 건너뛰어 보기(프레임 번호는 원본 그대로).
 - **금속 인공물 줄이기 보기(0.7.16, 연구·교육용)**: 위쪽 MAR 단추로 CT 금속 둘레 줄무늬를 줄여 보여 주고 X로 원본과 오갑니다. 원본 CT는 그대로이며 그리기·측정·내보내기는 원본으로 합니다.
 - **선 도구(0.7.16)**: D로 점을 찍어 직선으로 잇는 열린 선, 끌면 자유선, Shift로 각도 고정.
 - **단축키 바꾸기(0.7.16)**: ? 메뉴의 단축키 설정에서 동작마다 키를 바꾸고, 겹치면 알려 줍니다.
@@ -114,6 +117,9 @@ A desktop program for drawing and correcting contours on CT and other medical im
 
 ### What it does
 
+- **Smoother video playing (0.7.17)**: the video is decoded in one pass, so 1080p and 4K 60 fps videos play without stutters.
+- **Select and move (0.7.17)**: G picks a piece of a contour or a box on a CT slice or a video frame; drag to move, drag a corner to reshape, Delete removes it.
+- **Video speed and frames shown (0.7.17)**: a 0.1–4× slider, and viewing a 60 fps video at 30, 10, 2 fps and so on (frame numbers stay the file's).
 - **Metal artefact reduction view (0.7.16, research and education)**: the MAR button shows the CT with fewer streaks around metal and X switches back to the original. The original CT is unchanged; drawing, measuring and exporting use it.
 - **Line tool (0.7.16)**: D, click points joined by straight lines (an open line), drag for freehand, Shift locks the angle.
 - **Your own shortcuts (0.7.16)**: change the key of any action under Shortcut settings in the ? menu; clashes are shown.

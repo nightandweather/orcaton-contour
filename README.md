@@ -13,6 +13,8 @@ CT를 비롯한 의료 영상(MR·PET·X선·초음파, 병리 슬라이드, 수
 
 ### 할 수 있는 것
 
+- **영상 QA 검사 추가(0.7.18)**: 앞뒤 프레임과 혼자 어긋난 프레임, 앞뒤에 없는 조각을 찾고, 상자만 그린 클래스도 검사합니다.
+- **짧아진 화면 문구(0.7.18)**: 버튼·제목을 줄이고 설명은 툴팁으로 옮겨, 작은 창에서도 탭이 한 줄에 들어갑니다.
 - **영상 재생 끊김 고침(0.7.17)**: 영상을 한 번에 이어서 풀어, 1080p·4K 60 fps 영상이 끊기지 않고 재생됩니다.
 - **덩어리 선택·이동(0.7.17)**: G로 CT 단면과 영상 프레임에서 윤곽 덩어리나 상자를 골라 끌어 옮기고, 꼭짓점으로 모양을 고치고, Delete로 지웁니다.
 - **영상 재생 속도와 보여 줄 프레임(0.7.17)**: 0.1–4배 슬라이더, 그리고 60 fps 영상을 30·10·2 fps 등으로 건너뛰어 보기(프레임 번호는 원본 그대로).
@@ -117,6 +119,8 @@ A desktop program for drawing and correcting contours on CT and other medical im
 
 ### What it does
 
+- **More video QA (0.7.18)**: finds a frame that alone disagrees with its neighbours and pieces the neighbouring frames lack, and checks classes drawn only as boxes.
+- **Shorter wording (0.7.18)**: buttons and titles trimmed, explanations in tooltips; the tabs fit on one line in a small window.
 - **Smoother video playing (0.7.17)**: the video is decoded in one pass, so 1080p and 4K 60 fps videos play without stutters.
 - **Select and move (0.7.17)**: G picks a piece of a contour or a box on a CT slice or a video frame; drag to move, drag a corner to reshape, Delete removes it.
 - **Video speed and frames shown (0.7.17)**: a 0.1–4× slider, and viewing a 60 fps video at 30, 10, 2 fps and so on (frame numbers stay the file's).

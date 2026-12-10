@@ -13,6 +13,12 @@ CT를 비롯한 의료 영상(MR·PET·X선·초음파, 병리 슬라이드, 수
 
 ### 할 수 있는 것
 
+- **금속 인공물 줄이기 보기(0.7.16, 연구·교육용)**: 위쪽 MAR 단추로 CT 금속 둘레 줄무늬를 줄여 보여 주고 X로 원본과 오갑니다. 원본 CT는 그대로이며 그리기·측정·내보내기는 원본으로 합니다.
+- **선 도구(0.7.16)**: D로 점을 찍어 직선으로 잇는 열린 선, 끌면 자유선, Shift로 각도 고정.
+- **단축키 바꾸기(0.7.16)**: ? 메뉴의 단축키 설정에서 동작마다 키를 바꾸고, 겹치면 알려 줍니다.
+- **영상 밝기·대비와 윤곽 옮기기(0.7.16)**: 오른쪽 끌기·1–4로 화면 밝기·대비(영상과 내보내기는 그대로), V로 윤곽 덩어리를 옮기고 꼭짓점으로 모양을 고칩니다. 재생 중 상자·윤곽을 잡고 끌면 프레임마다 기록됩니다.
+- **영상 화면의 터미널과 에이전트(0.7.16)**: 영상 옆에 터미널을 열고 작업 폴더를 에이전트와 나눠 씁니다.
+- **MR 값 그대로 읽기(0.7.16)**: 16비트 범위를 넘는 MR 등의 값을 자르지 않습니다.
 - **새 버전 알림(0.7.15)**: 시작·동영상·사진·슬라이드·로그인 화면에도 뜨고, 켤 때마다 확인합니다. 0.7.14 이하에서는 알림이 뜨지 않을 수 있어 0.7.15는 한 번 직접 받아 설치해 주세요.
 - **영상 라벨 층과 고정(0.7.15)**: 타임라인에 클래스마다 이름 붙은 줄이 생기고, K로 고른 라벨을 맨 위에 고정합니다(엑셀 틀 고정처럼). CT 구조 목록에서도 고정됩니다.
 - **여러 영상 일괄 처리(0.7.15, 시험 단계)**: 어시스턴트에게 한 영상을 부탁한 뒤 같은 지시를 다음 영상들에 차례로 실행하고, 영상마다 프로젝트와 내보내기를 만듭니다. 그린 프레임은 모두 '검토 필요'입니다.
@@ -108,6 +114,12 @@ A desktop program for drawing and correcting contours on CT and other medical im
 
 ### What it does
 
+- **Metal artefact reduction view (0.7.16, research and education)**: the MAR button shows the CT with fewer streaks around metal and X switches back to the original. The original CT is unchanged; drawing, measuring and exporting use it.
+- **Line tool (0.7.16)**: D, click points joined by straight lines (an open line), drag for freehand, Shift locks the angle.
+- **Your own shortcuts (0.7.16)**: change the key of any action under Shortcut settings in the ? menu; clashes are shown.
+- **Video brightness/contrast and moving outlines (0.7.16)**: right-drag or 1–4 for the view (video and export unchanged); V moves a piece of an outline and its corner points reshape it. Boxes and outlines held while playing are recorded frame by frame.
+- **Terminal and agent on the video screen (0.7.16)**: a terminal beside the video and a work folder shared with an agent.
+- **MR values kept (0.7.16)**: values past the 16-bit range are no longer cut off.
 - **New-version notice (0.7.15)**: also on the start, video, photo, slide and sign-in screens, checked at every start. Versions 0.7.14 and older may not show it, so install 0.7.15 once by hand.
 - **Video label rows and pinning (0.7.15)**: a named row per class under the timeline; K pins a label to the top, like frozen rows in a spreadsheet. Pinning works in the CT structure list too.
 - **Several videos in one go (0.7.15, experimental)**: after the assistant works on one video, the same instruction runs on the next videos, each saved and exported. Every drawn frame is 'to review'.

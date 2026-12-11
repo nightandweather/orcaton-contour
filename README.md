@@ -1,4 +1,6 @@
-# Orcaton Contour
+# Orcaton Studio
+
+(0.7.x까지의 이름은 Orcaton Contour / Called Orcaton Contour up to 0.7.x)
 
 [한국어](#한국어) · [English](#english)
 
@@ -13,6 +15,10 @@ CT를 비롯한 의료 영상(MR·PET·X선·초음파, 병리 슬라이드, 수
 
 ### 할 수 있는 것
 
+- **새 이름 Orcaton Studio(0.8.0)**: 0.7.x에서 업데이트하면 로그인·설정·작업이 그대로 이어집니다.
+- **태스크 지시문(0.8.0)**: 어시스턴트 탭에서 태스크를 고르고 '시작'을 누르면 로컬 LLM(Qwen 등)이 앱의 도구로 일을 끝까지 합니다. 병리 태스크는 시험판입니다.
+- **음성 메모·명령(0.8.0, 시험판, 기본 꺼짐)**: 누르고 말하면 지금 프레임·슬라이스에 메모가 붙고, '다음 프레임·이전·재생·정지·라벨 바꿔 ○○'는 바로 실행합니다. 인식은 PC 안에서만(Whisper), 소리는 저장하지 않습니다.
+- **명령줄로 열린 창 조작(0.8.0, 기본 꺼짐)**: `orcaton-studio app`으로 상태 읽기, 화면 찍기, 한 동작씩 실행. 닫기·지우기는 사람에게 먼저 묻습니다.
 - **영상 QA 검사 추가(0.7.18)**: 앞뒤 프레임과 혼자 어긋난 프레임, 앞뒤에 없는 조각을 찾고, 상자만 그린 클래스도 검사합니다.
 - **짧아진 화면 문구(0.7.18)**: 버튼·제목을 줄이고 설명은 툴팁으로 옮겨, 작은 창에서도 탭이 한 줄에 들어갑니다.
 - **영상 재생 끊김 고침(0.7.17)**: 영상을 한 번에 이어서 풀어, 1080p·4K 60 fps 영상이 끊기지 않고 재생됩니다.
@@ -44,7 +50,7 @@ CT를 비롯한 의료 영상(MR·PET·X선·초음파, 병리 슬라이드, 수
 - **윤곽 QA와 살펴볼 곳**: 이름 규칙, 빠진 슬라이스, 겹침, 떨어진 조각, 구멍 등을 항목별로 보여 주고 보고서(HTML·CSV·PDF)로 저장합니다.
 - **판독문 쓰기(0.7.10)**: 영상 옆 '판독' 탭에서 원본 판독문과 구조화 판독문(임상 정보·비교·검사 방법·소견·결론)을 함께 쓰고, 보고 있는 단면을 주요 영상으로 표시해 PDF·텍스트로 내보냅니다. '판독 폴더 열기'는 CT와 original_report.txt·structured_report.txt를 한 번에 열고 이전·다음으로 여러 건을 넘깁니다. 판독문은 이 컴퓨터 안에만 저장됩니다.
 - **읽기·쓰기**: DICOM RTSTRUCT, DICOM SEG, NIfTI 라벨 맵, Slicer `.seg.nrrd`. 표면은 STL·OBJ·PLY·VTK로 내보냅니다.
-- **명령줄 도구** `orcaton-contour`: 변환, 통계, QA, 그림, 편집, 비교, 자동 윤곽, 일괄 처리. 결과를 JSON으로 냅니다.
+- **명령줄 도구** `orcaton-studio`(예전 이름 `orcaton-contour`도 동작): 변환, 통계, QA, 그림, 편집, 비교, 자동 윤곽, 일괄 처리. 결과를 JSON으로 냅니다.
 - **컨투어 표시(0.7.2)**: 구조·클래스 목록 아래에서 채움·연하게·선만과 진하기를 고르고, C 키로 바꿉니다. CT·영상·슬라이드 모두.
 - **여러 영상 종류(0.7.1)**: DICOM MR·PET(SUV)·X선·유방촬영·Enhanced 다중 프레임, 초음파·혈관조영 시네, 시상·관상 시리즈. MR은 공개 무릎 MR로 다른 프로그램과 비교했고, 공개 전신 FDG PET의 SUV는 따로 계산한 값과 0.005 이내, 흉부 X선과 유방촬영은 pydicom과 픽셀이 같음을 확인했습니다.
 - **병리 슬라이드(0.7.1)**: SVS·타일 TIFF·DICOM WSI를 필요한 부분만 읽어 열고, 다각형·자유곡선·점으로 클래스별 주석을 달아 GeoJSON(QuPath 형식)으로 주고받습니다.
@@ -69,9 +75,9 @@ CT를 비롯한 의료 영상(MR·PET·X선·초음파, 병리 슬라이드, 수
 
 | 운영체제 | 파일 |
 | --- | --- |
-| Windows 10/11 (64비트) | `Orcaton-Contour-Setup-<버전>-win-x64.exe` |
-| macOS (Apple Silicon: M1 이후) | `Orcaton-Contour-<버전>-mac-arm64.dmg` |
-| macOS (Intel) | `Orcaton-Contour-<버전>-mac-x64.dmg` |
+| Windows 10/11 (64비트) | `Orcaton-Studio-Setup-<버전>-win-x64.exe` |
+| macOS (Apple Silicon: M1 이후) | `Orcaton-Studio-<버전>-mac-arm64.dmg` |
+| macOS (Intel) | `Orcaton-Studio-<버전>-mac-x64.dmg` |
 
 각 파일의 SHA-256은 릴리스 설명에 있습니다. 릴리스의 .zip과 .yml 파일은 프로그램 안 업데이트용입니다. 0.7.4부터는 새 버전이 나오면 프로그램의 '업데이트' 단추로 받을 수 있고, 0.7.3 이전에서는 한 번 손으로 설치합니다.
 
@@ -80,13 +86,13 @@ macOS용은 Apple의 공증을 받은 서명 빌드입니다(Developer ID: kangh
 **Windows**
 1. 내려받은 설치 파일을 실행합니다.
 2. '전용(현재 사용자)'을 그대로 두고 다음 → 설치를 누릅니다. 관리자 권한은 필요 없습니다.
-3. 시작 메뉴의 Orcaton Contour로 실행합니다.
+3. 시작 메뉴의 Orcaton Studio로 실행합니다.
 
 Windows 11 Pro 시험 PC에서는 경고 없이 설치 마법사가 열렸습니다. PC 설정에 따라 'Windows의 PC 보호' 창이 먼저 뜰 수 있으며, 그 창에서의 절차는 확인하지 못했습니다.
 
 **macOS**
-1. 내려받은 .dmg를 열고 Orcaton Contour를 응용 프로그램 폴더로 옮깁니다.
-2. 응용 프로그램 폴더에서 Orcaton Contour를 엽니다. 인터넷에서 받은 앱이라는 확인 창이 한 번 나오면 '열기'를 누릅니다.
+1. 내려받은 .dmg를 열고 Orcaton Studio를 응용 프로그램 폴더로 옮깁니다.
+2. 응용 프로그램 폴더에서 Orcaton Studio를 엽니다. 인터넷에서 받은 앱이라는 확인 창이 한 번 나오면 '열기'를 누릅니다.
 
 이전에 받은 서명되지 않은 빌드에서 쓰던 xattr 명령은 더 이상 필요 없습니다. macOS 26(Apple Silicon)에서 확인했습니다. Intel Mac에서는 확인하지 못했습니다.
 
@@ -119,6 +125,10 @@ A desktop program for drawing and correcting contours on CT and other medical im
 
 ### What it does
 
+- **New name, Orcaton Studio (0.8.0)**: updating from 0.7.x keeps the sign-in, settings and work.
+- **Task instructions (0.8.0)**: pick a task in the Assistant tab and press Start; a local LLM (Qwen and the like) does it with the app's tools. The pathology task is a trial.
+- **Voice memos and commands (0.8.0, trial, off by default)**: hold and speak to add a memo to the frame or slice, or say next/previous/play/stop/label. Recognised on this PC only (Whisper); sound is not saved.
+- **Command-line control of the open window (0.8.0, off by default)**: `orcaton-studio app` reads state, captures the window and runs one action at a time; closing and deleting ask the person first.
 - **More video QA (0.7.18)**: finds a frame that alone disagrees with its neighbours and pieces the neighbouring frames lack, and checks classes drawn only as boxes.
 - **Shorter wording (0.7.18)**: buttons and titles trimmed, explanations in tooltips; the tabs fit on one line in a small window.
 - **Smoother video playing (0.7.17)**: the video is decoded in one pass, so 1080p and 4K 60 fps videos play without stutters.
@@ -150,7 +160,7 @@ A desktop program for drawing and correcting contours on CT and other medical im
 - **Contour QA and places to look at**: naming rules, missing slices, overlaps, detached pieces, holes and more, listed finding by finding, with reports as HTML, CSV and PDF.
 - **Reading reports (0.7.10)**: in the Report tab beside the images, write the original and a structured report (clinical information, comparison, technique, findings, impression), mark the slice you are looking at as a key image, and export to PDF or text. 'Open review folder' opens a CT with original_report.txt and structured_report.txt in one step and steps through a folder of cases. Reports stay on this computer.
 - **In and out**: DICOM RTSTRUCT, DICOM SEG, NIfTI label maps, Slicer `.seg.nrrd`. Surfaces as STL, OBJ, PLY and VTK.
-- **Command-line tool** `orcaton-contour`: conversion, statistics, QA, pictures, editing, comparison, automatic contouring, batches. JSON output.
+- **Command-line tool** `orcaton-studio` (the old name `orcaton-contour` still works): conversion, statistics, QA, pictures, editing, comparison, automatic contouring, batches. JSON output.
 - **Contour display (0.7.2)**: Filled, Faint or Outline with a strength slider under every structure or class list; the C key cycles them. In CT, video and slide modes.
 - **More image kinds (0.7.1)**: DICOM MR, PET (SUV), X-ray, mammography, enhanced multi-frame, ultrasound and angiography cine, sagittal and coronal series. MR was checked against other software with a public knee MR; on public data, whole-body FDG PET SUV is within 0.005 of an independent calculation, and chest X-ray and mammogram pixels equal pydicom's.
 - **Pathology slides (0.7.1)**: SVS, tiled TIFF and DICOM WSI, read only where you look; annotate with polygons, freehand outlines and points in classes and exchange them as GeoJSON the way QuPath writes it.
@@ -175,9 +185,9 @@ Download from [Releases](https://github.com/nightandweather/orcaton-contour/rele
 
 | System | File |
 | --- | --- |
-| Windows 10/11 (64-bit) | `Orcaton-Contour-Setup-<version>-win-x64.exe` |
-| macOS (Apple Silicon: M1 and later) | `Orcaton-Contour-<version>-mac-arm64.dmg` |
-| macOS (Intel) | `Orcaton-Contour-<version>-mac-x64.dmg` |
+| Windows 10/11 (64-bit) | `Orcaton-Studio-Setup-<version>-win-x64.exe` |
+| macOS (Apple Silicon: M1 and later) | `Orcaton-Studio-<version>-mac-arm64.dmg` |
+| macOS (Intel) | `Orcaton-Studio-<version>-mac-x64.dmg` |
 
 The SHA-256 of every file is in the release notes. The release's .zip and .yml files are for in-program updates. From 0.7.4 on, a new version can be installed with the program's Update button; from 0.7.3 or older, install 0.7.4 by hand once.
 
@@ -186,13 +196,13 @@ The macOS builds are signed and notarised by Apple (Developer ID: kanghoun lee).
 **Windows**
 1. Run the downloaded installer.
 2. Keep "Only for me (current user)" and press Next → Install. No administrator rights are needed.
-3. Start Orcaton Contour from the Start menu.
+3. Start Orcaton Studio from the Start menu.
 
 On the Windows 11 Pro test PC the setup wizard opened without a warning. Depending on the PC's settings a "Windows protected your PC" window may appear first; the steps in that window were not checked.
 
 **macOS**
-1. Open the downloaded .dmg and move Orcaton Contour to the Applications folder.
-2. Open Orcaton Contour from the Applications folder. If macOS asks once because it was downloaded from the internet, press Open.
+1. Open the downloaded .dmg and move Orcaton Studio to the Applications folder.
+2. Open Orcaton Studio from the Applications folder. If macOS asks once because it was downloaded from the internet, press Open.
 
 The xattr command that earlier unsigned builds needed is no longer needed. Checked on macOS 26 (Apple Silicon); not checked on an Intel Mac.
 

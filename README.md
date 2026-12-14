@@ -15,6 +15,9 @@ CT를 비롯한 의료 영상(MR·PET·X선·초음파, 병리 슬라이드, 수
 
 ### 할 수 있는 것
 
+- **객체 목록(0.8.2, 영상 모드)**: 지금 프레임의 모든 조각을 면적(px)과 함께 보여 주고, 아주 작은 조각을 표시합니다. 고르기·숨기기·지우기(되돌리기 가능).
+- **사이 채우기 구간(0.8.2)**: 시작·끝 프레임을 정할 수 있고, 아주 긴 영상에서 창이 멈추던 문제를 고쳤습니다(메모리를 먼저 계산해 너무 크면 알립니다).
+- **에이전트 표시와 마스크 명령(0.8.2)**: 상자·다각형에 지우기·채우기·다시 보기·메모를 남기면 에이전트가 읽습니다(라벨이 아니며 내보내지 않음). `orcaton-studio video mask`로 마스크를 PNG로 읽고 씁니다. 프레임 번호는 어디서나 같은 frame_id입니다.
 - **CVAT·COCO 불러오기·내보내기(0.8.1)**: 영상·사진 모드에서 CVAT for images/video 1.1(XML, 내보내기 ZIP)과 COCO 1.0을 열고, 고친 결과를 원래 파일로 돌려보내거나 새로 씁니다. 바뀌지 않은 모양과 속성은 그대로 둡니다.
 - **손 관절(0.8.1, 영상 모드)**: 직접 받아 설치한 MediaPipe Hand Landmarker(Google, Apache-2.0)로 프레임마다 손 관절 21개를 이 컴퓨터에서 찾고, 프로젝트에 저장하며 CSV로 내보냅니다. 겹친 손은 놓칠 수 있습니다.
 - **어시스턴트 반복 줄이기(0.8.1)**: 다시 따라가기는 바뀐 구간만 계산하고, 같은 요청을 3번 되풀이하면 멈추며 늘 요약을 남깁니다.
@@ -128,6 +131,9 @@ A desktop program for drawing and correcting contours on CT and other medical im
 
 ### What it does
 
+- **Objects list (0.8.2, video mode)**: every piece on the frame with its area in pixels, small specks flagged; select, hide or delete (undoable).
+- **Fill-between range (0.8.2)**: From and To frames; fill between no longer stops the window on very long videos (memory is worked out first, with a message when it is too much).
+- **Marks and a mask command for the agent (0.8.2)**: a box or polygon with erase, fill, review or note, read by the agent (not labels, never exported); `orcaton-studio video mask` reads and writes masks as PNG. One frame numbering (frame_id) everywhere.
 - **CVAT·COCO import and export (0.8.1)**: the video and photo modes open CVAT for images/video 1.1 (XML, export ZIP) and COCO 1.0, and write the corrected work back into the original file or anew. Unchanged shapes and attributes are kept.
 - **Hand joints (0.8.1, video mode)**: with MediaPipe Hand Landmarker (Google, Apache-2.0) installed by you, finds 21 joints per hand on this computer, saves them and exports CSV. Overlapping hands can be missed.
 - **Less repetition by the assistant (0.8.1)**: re-tracking computes only the changed runs; the same request repeated 3 times stops it, and it always leaves a summary.

@@ -15,6 +15,9 @@ CT를 비롯한 의료 영상(MR·PET·X선·초음파, 병리 슬라이드, 수
 
 ### 할 수 있는 것
 
+- **CVAT·COCO 불러오기·내보내기(0.8.1)**: 영상·사진 모드에서 CVAT for images/video 1.1(XML, 내보내기 ZIP)과 COCO 1.0을 열고, 고친 결과를 원래 파일로 돌려보내거나 새로 씁니다. 바뀌지 않은 모양과 속성은 그대로 둡니다.
+- **손 관절(0.8.1, 영상 모드)**: 직접 받아 설치한 MediaPipe Hand Landmarker(Google, Apache-2.0)로 프레임마다 손 관절 21개를 이 컴퓨터에서 찾고, 프로젝트에 저장하며 CSV로 내보냅니다. 겹친 손은 놓칠 수 있습니다.
+- **어시스턴트 반복 줄이기(0.8.1)**: 다시 따라가기는 바뀐 구간만 계산하고, 같은 요청을 3번 되풀이하면 멈추며 늘 요약을 남깁니다.
 - **새 이름 Orcaton Studio(0.8.0)**: 0.7.x에서 업데이트하면 로그인·설정·작업이 그대로 이어집니다.
 - **태스크 지시문(0.8.0)**: 어시스턴트 탭에서 태스크를 고르고 '시작'을 누르면 로컬 LLM(Qwen 등)이 앱의 도구로 일을 끝까지 합니다. 병리 태스크는 시험판입니다.
 - **음성 메모·명령(0.8.0, 시험판, 기본 꺼짐)**: 누르고 말하면 지금 프레임·슬라이스에 메모가 붙고, '다음 프레임·이전·재생·정지·라벨 바꿔 ○○'는 바로 실행합니다. 인식은 PC 안에서만(Whisper), 소리는 저장하지 않습니다.
@@ -125,6 +128,9 @@ A desktop program for drawing and correcting contours on CT and other medical im
 
 ### What it does
 
+- **CVAT·COCO import and export (0.8.1)**: the video and photo modes open CVAT for images/video 1.1 (XML, export ZIP) and COCO 1.0, and write the corrected work back into the original file or anew. Unchanged shapes and attributes are kept.
+- **Hand joints (0.8.1, video mode)**: with MediaPipe Hand Landmarker (Google, Apache-2.0) installed by you, finds 21 joints per hand on this computer, saves them and exports CSV. Overlapping hands can be missed.
+- **Less repetition by the assistant (0.8.1)**: re-tracking computes only the changed runs; the same request repeated 3 times stops it, and it always leaves a summary.
 - **New name, Orcaton Studio (0.8.0)**: updating from 0.7.x keeps the sign-in, settings and work.
 - **Task instructions (0.8.0)**: pick a task in the Assistant tab and press Start; a local LLM (Qwen and the like) does it with the app's tools. The pathology task is a trial.
 - **Voice memos and commands (0.8.0, trial, off by default)**: hold and speak to add a memo to the frame or slice, or say next/previous/play/stop/label. Recognised on this PC only (Whisper); sound is not saved.

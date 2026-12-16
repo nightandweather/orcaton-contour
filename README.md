@@ -15,6 +15,7 @@ CT를 비롯한 의료 영상(MR·PET·X선·초음파, 병리 슬라이드, 수
 
 ### 할 수 있는 것
 
+- **DIY 위젯 캔버스(0.8.3–0.8.5)**: 별도 창의 격자에 칸을 그리고 원하는 기능을 적으면 Claude·Codex·Gemini(또는 어시스턴트 API)가 위젯을 만들어 바로 붙입니다. 위젯은 네트워크가 막힌 샌드박스에서 돌고, `orcaton-studio widget` 명령으로 외부 에이전트와 주고받습니다. CLAHE 필터와 단축키 연결도 됩니다.
 - **객체 목록(0.8.2, 영상 모드)**: 지금 프레임의 모든 조각을 면적(px)과 함께 보여 주고, 아주 작은 조각을 표시합니다. 고르기·숨기기·지우기(되돌리기 가능).
 - **사이 채우기 구간(0.8.2)**: 시작·끝 프레임을 정할 수 있고, 아주 긴 영상에서 창이 멈추던 문제를 고쳤습니다(메모리를 먼저 계산해 너무 크면 알립니다).
 - **에이전트 표시와 마스크 명령(0.8.2)**: 상자·다각형에 지우기·채우기·다시 보기·메모를 남기면 에이전트가 읽습니다(라벨이 아니며 내보내지 않음). `orcaton-studio video mask`로 마스크를 PNG로 읽고 씁니다. 프레임 번호는 어디서나 같은 frame_id입니다.
@@ -131,6 +132,7 @@ A desktop program for drawing and correcting contours on CT and other medical im
 
 ### What it does
 
+- **DIY Widget Canvas (0.8.3–0.8.5)**: draw boxes on a grid in a separate window, describe what you need, and Claude, Codex or Gemini (or the assistant API) builds the widget in place. Widgets run in a sandbox with no network; `orcaton-studio widget` connects outside agents both ways. Also a CLAHE filter and shortcut binding.
 - **Objects list (0.8.2, video mode)**: every piece on the frame with its area in pixels, small specks flagged; select, hide or delete (undoable).
 - **Fill-between range (0.8.2)**: From and To frames; fill between no longer stops the window on very long videos (memory is worked out first, with a message when it is too much).
 - **Marks and a mask command for the agent (0.8.2)**: a box or polygon with erase, fill, review or note, read by the agent (not labels, never exported); `orcaton-studio video mask` reads and writes masks as PNG. One frame numbering (frame_id) everywhere.

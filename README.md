@@ -15,6 +15,7 @@ CT를 비롯한 의료 영상(MR·PET·X선·초음파, 병리 슬라이드, 수
 
 ### 할 수 있는 것
 
+- **판독 업데이트(0.8.8)**: 판독 탭에서 영상의 병변을 누르면 번호가 남고, 병변의 윤곽과 축상면 장축 × 단축을 재서 선과 숫자로 그리며, 자동 윤곽이 있으면 위치 이름(예: 우상엽)이 붙습니다. 측정한 병변은 소견과 결론, 병변 그림이 든 PDF 보고서에 들어갑니다. 환자 폴더 여러 개를 이어서 볼 수 있고, 판독문 모델이 쓴 글 파일을 측정값과 합칠 수 있습니다(앱이 모델을 돌리지는 않습니다). 병변을 스스로 찾지 않으며, 윤곽이 주변 조직으로 번진 병변에는 '윤곽 확인 필요'가 붙습니다. 공개 흉부 CT(LIDC-IDRI) 8명으로 확인했습니다.
 - **RECIST 스킬 업데이트(0.8.7, 시험판)**: 어시스턴트 탭의 태스크에 'RECIST 1.1 추적 판정'이 들어갔습니다. 기준 검사의 표적 병변 라벨과 추적 검사의 병변 윤곽으로 표적을 짝짓고 지름 합과 반응(CR·PR·SD·PD) 초안을 냅니다. 모델은 그림을 보지 않고, 재기·검사 사이 밀림 보정·합계·판정은 앱이 합니다. 새 병변과 비표적 병변은 판정하지 않고 병변을 스스로 찾지 않습니다. 공개 CT 데이터(CC BY 4.0) 12명으로 확인했습니다.
 - **고친 것(0.8.6)**: 1~2 fps로 ←/→를 누르고 있어도 화면이 바로 따라오고, 에이전트 터미널에서 Ctrl+C(선택 시 복사)·Ctrl+V가 됩니다(Windows·Linux). 이용약관이 바뀌면 앱을 열 때 짧은 안내 창이 뜹니다.
 - **DIY 위젯 캔버스(0.8.3–0.8.5)**: 별도 창의 격자에 칸을 그리고 원하는 기능을 적으면 Claude·Codex·Gemini(또는 어시스턴트 API)가 위젯을 만들어 바로 붙입니다. 위젯은 네트워크가 막힌 샌드박스에서 돌고, `orcaton-studio widget` 명령으로 외부 에이전트와 주고받습니다. CLAHE 필터와 단축키 연결도 됩니다.
@@ -134,6 +135,7 @@ A desktop program for drawing and correcting contours on CT and other medical im
 
 ### What it does
 
+- **Report update (0.8.8)**: in the report tab a click on a lesion leaves a number, outlines the lesion, measures long × short axis on the axial slice and draws both; with auto contours loaded the place is named (e.g. right upper lobe). Measured lesions go into the findings, the conclusion and a PDF report with lesion pictures. A folder of patients can be stepped through, and a report model's text file can be joined with the measurements (the app does not run the model). Lesions are not found automatically; an outline that runs into nearby tissue is marked 'outline to be checked'. Checked on 8 public chest CTs (LIDC-IDRI).
 - **RECIST skill update (0.8.7, trial)**: the Assistant tab's tasks now include 'RECIST 1.1 follow-up response'. From the baseline's target-lesion labels and the follow-up's lesion outlines it matches the targets and drafts the sum of diameters and the response (CR, PR, SD, PD). The model sees no pictures; measuring, removing the shift between scans, the sums and the rule are done by the app. New and non-target lesions are not judged and lesions are not found automatically. Checked on 12 patients of a public CT data set (CC BY 4.0).
 - **Fixes (0.8.6)**: holding ←/→ at 1–2 fps keeps the picture up to date; Ctrl+C (copy with a selection) and Ctrl+V work in the agent terminal on Windows and Linux. A short notice shows at start when the terms of use change.
 - **DIY Widget Canvas (0.8.3–0.8.5)**: draw boxes on a grid in a separate window, describe what you need, and Claude, Codex or Gemini (or the assistant API) builds the widget in place. Widgets run in a sandbox with no network; `orcaton-studio widget` connects outside agents both ways. Also a CLAHE filter and shortcut binding.

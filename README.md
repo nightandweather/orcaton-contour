@@ -15,6 +15,7 @@ CT를 비롯한 의료 영상(MR·PET·X선·초음파, 병리 슬라이드, 수
 
 ### 할 수 있는 것
 
+- **폐 결절 윤곽 개선(0.8.9)**: 클릭 한 번으로 잡는 폐 결절 윤곽이 흉벽·종격동에 붙은 결절에서 폐 경계로 잘리고, 혈관은 결절 굵기에 맞춰 따라가지 않으며, 3~6 mm 결절도 잡습니다. 공개 데이터(LUNA16, LIDC 판독의 윤곽)의 절반으로 맞추고 나머지 551개 결절로 확인했습니다: 번짐 없이 잡힘 66%→90%, 장축 오차 중앙값 1.5→0.9 mm(판독의끼리 0.85 mm). 20 mm 이상은 아직 3 mm 정도 차이 납니다.
 - **판독 업데이트(0.8.8)**: 판독 탭에서 영상의 병변을 누르면 번호가 남고, 병변의 윤곽과 축상면 장축 × 단축을 재서 선과 숫자로 그리며, 자동 윤곽이 있으면 위치 이름(예: 우상엽)이 붙습니다. 측정한 병변은 소견과 결론, 병변 그림이 든 PDF 보고서에 들어갑니다. 환자 폴더 여러 개를 이어서 볼 수 있고, 판독문 모델이 쓴 글 파일을 측정값과 합칠 수 있습니다(앱이 모델을 돌리지는 않습니다). 병변을 스스로 찾지 않으며, 윤곽이 주변 조직으로 번진 병변에는 '윤곽 확인 필요'가 붙습니다. 공개 흉부 CT(LIDC-IDRI) 8명으로 확인했습니다.
 - **RECIST 스킬 업데이트(0.8.7, 시험판)**: 어시스턴트 탭의 태스크에 'RECIST 1.1 추적 판정'이 들어갔습니다. 기준 검사의 표적 병변 라벨과 추적 검사의 병변 윤곽으로 표적을 짝짓고 지름 합과 반응(CR·PR·SD·PD) 초안을 냅니다. 모델은 그림을 보지 않고, 재기·검사 사이 밀림 보정·합계·판정은 앱이 합니다. 새 병변과 비표적 병변은 판정하지 않고 병변을 스스로 찾지 않습니다. 공개 CT 데이터(CC BY 4.0) 12명으로 확인했습니다.
 - **고친 것(0.8.6)**: 1~2 fps로 ←/→를 누르고 있어도 화면이 바로 따라오고, 에이전트 터미널에서 Ctrl+C(선택 시 복사)·Ctrl+V가 됩니다(Windows·Linux). 이용약관이 바뀌면 앱을 열 때 짧은 안내 창이 뜹니다.
@@ -135,6 +136,7 @@ A desktop program for drawing and correcting contours on CT and other medical im
 
 ### What it does
 
+- **Better lung nodule outlines (0.8.9)**: the one-click outline of a lung nodule is cut along the lung's edge when the nodule sits on the chest wall or mediastinum, does not follow vessels whatever their calibre, and keeps 3–6 mm nodules. Set on half of a public data set (LUNA16, LIDC readers' outlines) and checked on the other 551 nodules: outlined without a leak 66%→90%, median long-axis error 1.5→0.9 mm (readers among themselves 0.85 mm). Masses of 20 mm or more still differ by about 3 mm.
 - **Report update (0.8.8)**: in the report tab a click on a lesion leaves a number, outlines the lesion, measures long × short axis on the axial slice and draws both; with auto contours loaded the place is named (e.g. right upper lobe). Measured lesions go into the findings, the conclusion and a PDF report with lesion pictures. A folder of patients can be stepped through, and a report model's text file can be joined with the measurements (the app does not run the model). Lesions are not found automatically; an outline that runs into nearby tissue is marked 'outline to be checked'. Checked on 8 public chest CTs (LIDC-IDRI).
 - **RECIST skill update (0.8.7, trial)**: the Assistant tab's tasks now include 'RECIST 1.1 follow-up response'. From the baseline's target-lesion labels and the follow-up's lesion outlines it matches the targets and drafts the sum of diameters and the response (CR, PR, SD, PD). The model sees no pictures; measuring, removing the shift between scans, the sums and the rule are done by the app. New and non-target lesions are not judged and lesions are not found automatically. Checked on 12 patients of a public CT data set (CC BY 4.0).
 - **Fixes (0.8.6)**: holding ←/→ at 1–2 fps keeps the picture up to date; Ctrl+C (copy with a selection) and Ctrl+V work in the agent terminal on Windows and Linux. A short notice shows at start when the terms of use change.

@@ -15,6 +15,7 @@ CT를 비롯한 의료 영상(MR·PET·X선·초음파, 병리 슬라이드, 수
 
 ### 할 수 있는 것
 
+- **시점마다 따로 열기(0.8.18)**: 한 시리즈에 여러 시점(조영 MR, 4D CT), 에코, b값이 든 영상을 하나씩 골라 엽니다. 조영 MR은 뒤 시점에서 첫 시점을 뺀 차감 영상도 고를 수 있습니다(움직임 보정은 하지 않습니다). 0.8.17까지는 이런 시리즈가 슬라이스마다 섞인 채 열릴 수 있었으니, 그때 그린 윤곽은 다시 확인하세요. 실제 4D CT·확산·다중 에코 영상으로는 아직 확인하지 못했습니다.
 - **개인·Pro 버전(0.8.12)**: 명령줄 도구(Claude Code 등) 연결은 Pro 기능입니다. 무료 체험에는 모두 들어 있고, 지금까지 받은 사용 기간은 Pro로 유지됩니다. 그 밖의 기능은 개인 버전에서도 같습니다.
 - **장기 용적 스킬 5개(0.8.10)**: 어시스턴트 탭의 태스크에 간 전체 용적, 좌우 신장 용적, 폐엽별 부피표, 남성 골반 CT 위험 장기 검수(방광·전립선·대퇴골), 비장 용적(시험판)이 들어갔습니다. 모델이 자동 윤곽, QA, QA가 제안한 보정, 보고서까지 하고, 스캔 끝에서 잘린 장기는 장기 전체가 아니라고 적습니다. 공개 CT 3건(TotalSegmentator, CC BY 4.0)에서 Qwen4로 3번씩 확인했습니다: 간 Dice 0.97, 신장 0.92~0.95, 폐엽 0.94~0.98. 커진 비장은 4분의 1가량 모자랄 수 있습니다. [시연 영상](https://youtu.be/cs-T2WEXTXM)
 - **폐 결절 윤곽 개선(0.8.9)**: 클릭 한 번으로 잡는 폐 결절 윤곽이 흉벽·종격동에 붙은 결절에서 폐 경계로 잘리고, 혈관은 결절 굵기에 맞춰 따라가지 않으며, 3~6 mm 결절도 잡습니다. 공개 데이터(LUNA16, LIDC 판독의 윤곽)의 절반으로 맞추고 나머지 551개 결절로 확인했습니다: 번짐 없이 잡힘 66%→90%, 장축 오차 중앙값 1.5→0.9 mm(판독의끼리 0.85 mm). 20 mm 이상은 아직 3 mm 정도 차이 납니다.
@@ -72,7 +73,7 @@ CT를 비롯한 의료 영상(MR·PET·X선·초음파, 병리 슬라이드, 수
 - **영상 모델로 그리기(0.7.6, 시험 단계)**: 그림을 보는 모델은 물체 위치(상자)만 짚고, 직접 받아 설치한 SAM 2.1 tiny(Meta, Apache-2.0)가 이 컴퓨터에서 앞 프레임을 따라 그립니다. 직접 그린 프레임이 있으면 거기서 시작합니다. 정확도는 영상마다 크게 다르며, 그린 프레임은 모두 '검토 전'으로 표시됩니다.
 - **어시스턴트(0.6.0)**: 직접 설정한 모델 API(OpenAI, Anthropic(Claude), OpenRouter 같은 호스팅 서비스, 또는 이 컴퓨터의 Ollama·LM Studio)에 한국어나 영어로 부탁하면 편집기의 기능으로 일하고, 고친 것은 미리보기로 보여 준 뒤 받아들일 때만 반영됩니다. 기본은 꺼짐.
 - **에이전트와 함께 작업(0.6.0)**: 증례 폴더를 공유하고, 프로그램 안의 터미널에서 직접 설치한 AI 에이전트(Claude Code, Codex CLI 등)를 실행합니다. Windows·macOS·Linux(0.7.7부터).
-- **연구용 플러그인(0.7.12, 선택)**: DKFZ의 nnInteractive를 '플러그인' 탭에서 직접 설치해 쓸 수 있습니다. 모델 가중치는 비상업용(CC BY-NC-SA 4.0)이라 프로그램에 들어 있지 않고, 동의한 뒤 원래 배포처에서 받습니다.
+- **nnInteractive 플러그인**: 모델이 비상업용이라 0.8.18부터 들어 있지 않습니다. 이미 설치한 파일은 지우지 않으며, 이 플러그인으로 만들어 저장한 구조와 프로젝트는 계속 열립니다.
 
 ### 처음 실행할 때 (orcaton.com 계정으로 로그인)
 
@@ -138,6 +139,7 @@ A desktop program for drawing and correcting contours on CT and other medical im
 
 ### What it does
 
+- **One time point at a time (0.8.18)**: a series holding several time points (contrast MRI, 4-D CT), echoes or b-values opens one at a time. For contrast MRI you can also choose a subtraction, a later time point minus the first (no motion correction). Up to 0.8.17 such series could open mixed between slices, so check contours drawn on them again. Not yet checked on real 4-D CT, diffusion or multi-echo images.
 - **Better lung nodule outlines (0.8.9)**: the one-click outline of a lung nodule is cut along the lung's edge when the nodule sits on the chest wall or mediastinum, does not follow vessels whatever their calibre, and keeps 3–6 mm nodules. Set on half of a public data set (LUNA16, LIDC readers' outlines) and checked on the other 551 nodules: outlined without a leak 66%→90%, median long-axis error 1.5→0.9 mm (readers among themselves 0.85 mm). Masses of 20 mm or more still differ by about 3 mm.
 - **Report update (0.8.8)**: in the report tab a click on a lesion leaves a number, outlines the lesion, measures long × short axis on the axial slice and draws both; with auto contours loaded the place is named (e.g. right upper lobe). Measured lesions go into the findings, the conclusion and a PDF report with lesion pictures. A folder of patients can be stepped through, and a report model's text file can be joined with the measurements (the app does not run the model). Lesions are not found automatically; an outline that runs into nearby tissue is marked 'outline to be checked'. Checked on 8 public chest CTs (LIDC-IDRI).
 - **RECIST skill update (0.8.7, trial)**: the Assistant tab's tasks now include 'RECIST 1.1 follow-up response'. From the baseline's target-lesion labels and the follow-up's lesion outlines it matches the targets and drafts the sum of diameters and the response (CR, PR, SD, PD). The model sees no pictures; measuring, removing the shift between scans, the sums and the rule are done by the app. New and non-target lesions are not judged and lesions are not found automatically. Checked on 12 patients of a public CT data set (CC BY 4.0).
@@ -193,7 +195,7 @@ A desktop program for drawing and correcting contours on CT and other medical im
 - **Video outline with a model (0.7.6, experimental)**: the vision model only points with a box; SAM 2.1 tiny (Meta, Apache-2.0), downloaded and installed by you, follows the object from frame to frame on this computer. If you drew a frame, it starts there. Accuracy varies a lot between videos, and every drawn frame is marked unreviewed.
 - **Assistant (0.6.0)**: ask a model API you set up yourself (hosted such as OpenAI, Anthropic (Claude) or OpenRouter, or Ollama / LM Studio on this computer) in Korean or English; it works through the editor's functions and shows its changes as a preview that applies only when you accept. Off by default.
 - **Working with an agent (0.6.0)**: share the case through a folder and run an AI agent you installed (Claude Code, Codex CLI …) in the terminal inside the program. Windows, macOS and Linux (from 0.7.7).
-- **Research plugin (0.7.12, optional)**: DKFZ's nnInteractive, installed by you from the Plugins tab. Its weights are non-commercial (CC BY-NC-SA 4.0), not shipped with the program, and fetched from their original source after you agree.
+- **nnInteractive plugin**: no longer included from 0.8.18, because its model is for non-commercial use. Files already installed are left where they are, and structures and projects saved with its results still open.
 
 ### The first time you run it (sign in with an orcaton.com account)
 

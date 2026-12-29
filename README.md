@@ -119,7 +119,6 @@ Windows 11 Pro 시험 PC에서는 경고 없이 설치 마법사가 열렸습니
 - 영상의 '모델로 그리기'는 켜 둔 어시스턴트 모델에 구간마다 첫 프레임 한 장만 보내고, 직접 그린 프레임에서 시작하면 아무것도 보내지 않습니다. SAM 2 파일은 프로그램이 받지 않으며, '받는 곳 열기'를 누를 때만 브라우저로 Hugging Face 페이지를 엽니다(0.7.6부터).
 - '문의·의견 보내기'로 보내면 그때 한 번 orcaton.com으로 갑니다: 토큰과 적은 글, 프로그램 버전·운영체제만. 영상·파일 이름·경로는 보내지 않습니다(0.7.12부터).
 - 최근 작업 목록과 작업 기록은 이 컴퓨터에만 저장되며 어디로도 보내지 않습니다.
-- 연구용 플러그인은 '설치'를 누를 때만 그 플러그인과 가중치를 원래 배포처에서 받고, 계산은 이 컴퓨터에서 합니다.
 - 사용 신청이나 코드 등록을 직접 누르면 그때 한 번 orcaton.com으로 보냅니다: 토큰과 적은 메모·앱 버전, 또는 코드만.
 - 어시스턴트를 켜면, 켜 둔 동안 대화와 구조의 이름·수치(허용했을 때만 잘라 낸 CT 그림)가 직접 정한 주소 한 곳으로 갑니다. 환자 영상에는 클라우드 모델을 쓰지 마십시오.
 - 내장 터미널에서 실행한 프로그램이 보내는 것은 그 프로그램이 하는 일입니다.
@@ -241,7 +240,6 @@ The xattr command that earlier unsigned builds needed is no longer needed. Check
 - In video, 'outline with a model' sends only the first frame of each run to the assistant model you turned on, and nothing when it starts from a frame you drew. The program never downloads the SAM 2 files; 'Open download page' opens the Hugging Face page in your browser only when pressed (from 0.7.6).
 - A question sent with 'Send a question or comment' goes to orcaton.com once: the token with your text, the program's version and the system only; no images, file names or paths (from 0.7.12).
 - The recent list and the work record stay on this computer and are never sent.
-- A research plugin and its weights are fetched from their original source only when you press Install; it computes on this computer.
 - An access request or code you send yourself goes to orcaton.com once: the token with your note and the app's version, or the code.
 - With the assistant turned on, the conversation and the structures' names and figures (cropped CT pictures only if allowed) go to the one address you set. Do not use cloud models with patient images.
 - What a program you start in the built-in terminal sends is that program's doing.
